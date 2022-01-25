@@ -1,6 +1,6 @@
 ## Nicola Agresti
 
-_Amante dell'informatica che abita in provincia di Verona, Italia_ <br>
+_Fornisco supporto ai progetti legati all’ eCommerce ed assistenza tecnica ai colleghi_ <br>
 
 [Email](mailto:[email rimossa]) / [LinkedIn](https://www.linkedin.com/in/nicola-agresti-4457031b2/) / [GitHub](https://github.com/agrestinicola) / [CV](https://github.com/agrestinicola/cv/blob/gh-pages/CV_AgrestiNicola.pdf)
 
