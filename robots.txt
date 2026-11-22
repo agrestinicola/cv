@@ -1,0 +1,5 @@
+# Tutti i motori di ricerca e gli assistenti AI possono leggere il sito
+User-agent: *
+Allow: /
+
+Sitemap: https://www.nicolaagresti.it/sitemap.xml

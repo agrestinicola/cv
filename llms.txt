@@ -1,0 +1,37 @@
+# Nicola Agresti
+
+> Nicola Agresti è Digital Technologies Specialist in Passione Beauty S.p.A. a Vicenza (Italia). Dal 2024 coordina progetti digitali e-commerce end-to-end con partner di sviluppo e agenzie in modalità Agile ed è il riferimento tecnico di un ecosistema e-commerce internazionale su Adobe Commerce, integrato con SAP S/4HANA Cloud, PIM/DAM, CRM e marketplace. Ha 6 anni di esperienza nell'e-commerce e nelle integrazioni di sistema ed è laureato in Informatica.
+
+## Profilo
+
+- Ruolo attuale: Digital Technologies Specialist, Passione Beauty S.p.A., Vicenza (da marzo 2024)
+- Ambiti: digital project management, e-commerce, integrazioni di sistema
+- Perimetro: 5 siti web e 1 marketplace, oltre 2.000 SKU; coordinamento di 4 partner di sviluppo e 3 agenzie con rilasci ogni due settimane
+- Ruolo precedente: Digital Technologies Support, Athena S.p.A., Alonte (novembre 2020 - marzo 2024): integrazioni tra ERP Diapason, e-commerce B2B e marketplace (Amazon, eBay, Mirakl), CRM Creatio e PIM
+- Istruzione: laurea triennale in Informatica, Università degli Studi di Verona (2016-2020)
+- Lingue: italiano (madrelingua), inglese (B2)
+
+## Progetti principali
+
+- Redesign e-commerce e migrazione dei pagamenti a Stripe: conversion rate +11% (variazione relativa), autorizzazione dei pagamenti +2,6 punti percentuali
+- Migrazione ERP a SAP S/4HANA Cloud: responsabilità sulle integrazioni con Adobe Commerce e sulla continuità operativa dell'e-commerce
+- Loyalty, recensioni e UGC con Yotpo: migrazione di oltre 270.000 clienti e dei saldi punti, riconciliazione al 99,9%
+- Lancio di TikTok Shop tramite ChannelEngine: 1.400 ordini nei primi 15 giorni
+- PDP 2.0 e Virtual Kit: CTR medio del 3,4% e oltre 1.400 kit venduti nei primi 90 giorni
+- App Mobile 2.0 e lancio dello store in Romania
+
+## Competenze
+
+- Project e vendor management: requisiti, roadmap e priorità, dipendenze, tempi e budget, Agile, test funzionali, go-live
+- E-commerce: Adobe Commerce 2.4 (Magento), Hyvä, Algolia, app mobile, Stripe, TikTok Shop, marketplace, B2B
+- Integrazioni e dati: test di API REST e webhook (Postman), flussi CSV e JSON, SAP S/4HANA Cloud, ERP Diapason, OMS, ChannelEngine, Lengow, PIM/DAM
+- CRM e customer experience: HubSpot (anche chatbot AI), Creatio, Yotpo, Zoho
+- Strumenti: Asana, Excel, Power BI
+
+## Link
+
+- [Profilo completo](https://www.nicolaagresti.it/): esperienze, progetti, competenze e contatti
+- [CV in PDF](https://www.nicolaagresti.it/CV_AgrestiNicola.pdf)
+- [LinkedIn](https://www.linkedin.com/in/nicolaagresti/)
+
+Ultimo aggiornamento: 22 novembre 2026

@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicola Agresti – Digital Technologies Specialist</title>
-    <meta name="description" content="CV digitale di Nicola Agresti, Digital Technologies Specialist: digital project management, e-commerce e integrazioni di sistema.">
+    <meta name="description" content="Nicola Agresti, Digital Technologies Specialist a Vicenza: digital project management, e-commerce su Adobe Commerce e integrazioni con SAP S/4HANA, PIM e CRM.">
+    <meta name="author" content="Nicola Agresti">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.nicolaagresti.it/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <!-- Anteprima quando il link viene condiviso (LinkedIn, WhatsApp, ecc.) -->
     <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Nicola Agresti">
     <meta property="og:url" content="https://www.nicolaagresti.it/">
     <meta property="og:title" content="Nicola Agresti – Digital Technologies Specialist">
     <meta property="og:description" content="Digital project management, e-commerce e integrazioni di sistema: esperienze, progetti e CV in PDF.">
@@ -28,27 +32,54 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- Chart.js: versione fissa + controllo di integrità (SRI). Per aggiornarla serve un nuovo hash. -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
-
     <!-- Google Analytics NON viene caricato qui: parte solo dopo il consenso (vedi script in fondo) -->
 
-    <!-- Dati strutturati per i motori di ricerca -->
+    <!-- Dati strutturati per motori di ricerca e assistenti AI.
+         Quando aggiorni il sito, aggiorna anche "dateModified" (e la data nel footer). -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Nicola Agresti",
-        "jobTitle": "Digital Technologies Specialist",
-        "description": "Digital project management, e-commerce e integrazioni di sistema",
+        "@type": "ProfilePage",
+        "@id": "https://www.nicolaagresti.it/#profilo",
         "url": "https://www.nicolaagresti.it/",
-        "image": "https://www.nicolaagresti.it/profile.jpg",
-        "worksFor": { "@type": "Organization", "name": "Passione Beauty S.p.A." },
-        "address": { "@type": "PostalAddress", "addressLocality": "Vicenza", "addressCountry": "IT" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Verona" },
-        "knowsAbout": ["Digital project management", "E-commerce", "Integrazioni di sistema", "Adobe Commerce", "SAP S/4HANA Cloud", "PIM/DAM", "HubSpot", "Metodologia Agile"],
-        "knowsLanguage": ["it", "en"],
-        "sameAs": ["https://www.linkedin.com/in/nicolaagresti/", "https://github.com/agrestinicola"]
+        "name": "Nicola Agresti – Digital Technologies Specialist",
+        "inLanguage": "it-IT",
+        "dateModified": "2026-11-22",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://www.nicolaagresti.it/#persona",
+            "name": "Nicola Agresti",
+            "givenName": "Nicola",
+            "familyName": "Agresti",
+            "jobTitle": "Digital Technologies Specialist",
+            "description": "Nicola Agresti è Digital Technologies Specialist in Passione Beauty S.p.A. a Vicenza. Coordina progetti digitali e-commerce end-to-end con partner di sviluppo e agenzie in modalità Agile ed è il riferimento tecnico di un ecosistema e-commerce internazionale su Adobe Commerce, integrato con SAP S/4HANA Cloud, PIM/DAM, CRM e marketplace.",
+            "url": "https://www.nicolaagresti.it/",
+            "image": "https://www.nicolaagresti.it/profile.jpg",
+            "worksFor": { "@type": "Organization", "name": "Passione Beauty S.p.A." },
+            "hasOccupation": {
+                "@type": "Occupation",
+                "name": "Digital Technologies Specialist",
+                "occupationLocation": { "@type": "City", "name": "Vicenza" },
+                "skills": "Digital project management, coordinamento di partner e agenzie, metodologia Agile, e-commerce, Adobe Commerce, integrazioni di sistema, SAP S/4HANA Cloud, PIM/DAM, HubSpot"
+            },
+            "address": { "@type": "PostalAddress", "addressLocality": "Vicenza", "addressCountry": "IT" },
+            "alumniOf": [
+                { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Verona" },
+                { "@type": "HighSchool", "name": "ISISS M.O. Luciano Dal Cero" }
+            ],
+            "hasCredential": {
+                "@type": "EducationalOccupationalCredential",
+                "credentialCategory": "degree",
+                "name": "Laurea triennale in Informatica",
+                "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Verona" }
+            },
+            "knowsAbout": ["Digital project management", "Vendor management", "Metodologia Agile", "E-commerce", "Adobe Commerce", "Magento", "Hyvä", "Integrazioni di sistema", "API REST", "SAP S/4HANA Cloud", "PIM/DAM", "HubSpot", "Stripe", "Marketplace", "TikTok Shop"],
+            "knowsLanguage": [
+                { "@type": "Language", "name": "Italiano", "alternateName": "it" },
+                { "@type": "Language", "name": "Inglese", "alternateName": "en" }
+            ],
+            "sameAs": ["https://www.linkedin.com/in/nicolaagresti/", "https://github.com/agrestinicola"]
+        }
     }
     </script>
 
@@ -71,13 +102,8 @@
             --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
 
             --term-key: #5af78e;
-            --term-lock: #ff5f56;
+            --term-next: #ffbd2e;
             --term-cta: #bb86fc;
-
-            /* Variabili Grafico (Dark) */
-            --chart-grid: #444444;
-            --chart-point: #ffffff;
-            --chart-divider: #333333;
         }
 
         body.light-theme {
@@ -93,13 +119,8 @@
             --terminal-header: #e0e0e0;
             --shadow: rgba(0,0,0,0.05);
             --term-key: #008000;
-            --term-lock: #cc0000;
+            --term-next: #a35f00;
             --term-cta: #0056b3;
-
-            /* Variabili Grafico (Light) */
-            --chart-grid: #dddddd;
-            --chart-point: #0056b3;
-            --chart-divider: #eeeeee;
         }
 
         /* --- 2. BASE --- */
@@ -178,8 +199,8 @@
         .cmd-line::before { content: attr(data-prompt); color: var(--text-sub); opacity: 0.5; margin-right: 8px; font-weight: 300; }
         .key-label { font-weight: bold; margin-right: 4px; }
         .key-asis { color: var(--term-key); }
-        .key-tobe { color: var(--term-lock); }
-        .value-encrypted { color: var(--term-lock); opacity: 0.8; font-weight: bold; }
+        .key-tobe { color: var(--term-next); }
+        .value-next { color: var(--term-next); font-weight: bold; }
         .cta-text { color: var(--term-cta); font-weight: bold; font-style: italic; margin-top: 6px; display: inline-block; }
         .cursor::after { content: '█'; animation: blink 1s step-end infinite; color: var(--accent); margin-left: 2px; font-size: 0.8em; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
@@ -189,7 +210,6 @@
         @media (max-width: 480px) {
             header { padding: 25px 15px 10px 15px; }
             .terminal-body { padding: 15px 12px; font-size: clamp(0.7rem, 3.5vw, 0.9rem); line-height: 1.4; }
-            .value-encrypted { letter-spacing: 0px; }
             .cmd-line { margin-bottom: 4px; }
             .cta-text { margin-top: 8px; font-size: 0.95em; }
         }
@@ -210,25 +230,6 @@
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
             padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px var(--shadow);
             transition: transform 0.2s ease;
-        }
-
-        /* CHART CONTAINER STYLE (Centrato e Responsivo) */
-        .chart-wrapper {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--chart-divider);
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 250px;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
         }
 
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 5px; }
@@ -300,6 +301,7 @@
 
         /* --- 8. FOOTER --- */
         .site-footer { text-align: center; font-size: 0.8rem; color: var(--text-sub); padding: 10px 20px 0; }
+        .site-footer .updated { margin-bottom: 4px; opacity: 0.8; }
         .site-footer a, .link-btn { color: var(--text-sub); text-decoration: underline; text-underline-offset: 2px; }
         .link-btn { background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
         .site-footer a:hover, .link-btn:hover { color: var(--accent); }
@@ -372,7 +374,7 @@
     </style>
 
     <!-- Senza JavaScript: mostra tutte le sezioni una sotto l'altra -->
-    <noscript><style>.content-section { display: block; } .nav-bar, .link-btn, .chart-wrapper { display: none; }</style></noscript>
+    <noscript><style>.content-section { display: block; } .nav-bar, .link-btn { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -381,7 +383,6 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
@@ -407,11 +408,8 @@
                     <button type="button" class="bar-icon" onclick="toggleTheme()" aria-label="Cambia tema">
                         <svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-sun"/></svg>
                     </button>
-                    <a href="https://www.linkedin.com/in/nicolaagresti/" target="_blank" rel="noopener" class="bar-icon" aria-label="LinkedIn" data-track="LinkedIn">
+                    <a href="https://www.linkedin.com/in/nicolaagresti/" target="_blank" rel="noopener me" class="bar-icon" aria-label="LinkedIn" data-track="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                    </a>
-                    <a href="https://github.com/agrestinicola" target="_blank" rel="noopener" class="bar-icon" aria-label="GitHub" data-track="GitHub">
-                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                     </a>
                 </div>
             </div>
@@ -421,7 +419,7 @@
             <div class="terminal-body" lang="en">
                 <h1 class="cmd-line" data-prompt=">"><span class="tw" data-speed="30">Hi, I'm Nicola Agresti!</span></h1>
                 <p class="cmd-line" data-prompt="$"><span class="key-label key-asis">As is</span> = <span class="tw" data-speed="25" data-delay="200">Digital Technologies Specialist</span></p>
-                <p class="cmd-line" data-prompt="$"><span class="key-label key-tobe">To be</span> = <span class="tw value-encrypted" data-speed="30">H4X_L3V3L_99 (LOCKED)</span></p>
+                <p class="cmd-line" data-prompt="$"><span class="key-label key-tobe">To be</span> = <span class="tw value-next" data-speed="30">[rimosso]</span></p>
                 <p class="cmd-line" data-prompt=">"><span class="tw cta-text" data-speed="25" data-delay="100" data-keep-cursor>Contact me to unlock the next level...</span></p>
             </div>
         </div>
@@ -437,12 +435,6 @@
                 <p class="about-focus">Digital project management | E-commerce | Integrazioni di sistema</p>
                 <p class="about-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Vicenza, Italia</p>
                 <p>Professionista digitale con 6 anni di esperienza nell'e-commerce e nelle integrazioni di sistema; laureato in Informatica. Dal 2024 coordino progetti digitali end-to-end, dalla raccolta dei requisiti al rilascio, con partner di sviluppo e agenzie esterne in modalità Agile: pianificazione delle attività, monitoraggio dell'avanzamento e coordinamento degli stakeholder. Sono il riferimento tecnico di un ecosistema e-commerce internazionale su Adobe Commerce, integrato con SAP S/4HANA Cloud, PIM/DAM, CRM e marketplace, con attenzione a conversione, performance ed esperienza utente.</p>
-
-                <div class="chart-wrapper">
-                    <div class="chart-container">
-                        <canvas id="skillsChart" role="img"></canvas>
-                    </div>
-                </div>
             </div>
 
             <h2 class="section-title">Competenze</h2>
@@ -633,6 +625,7 @@
     </main>
 
     <footer class="site-footer">
+        <p class="updated">Aggiornato a <time datetime="2026-11-22">novembre 2026</time></p>
         <a href="privacy.html">Privacy e cookie</a> · <button type="button" class="link-btn" onclick="openCookieBanner()">Preferenze cookie</button>
     </footer>
 </div>
@@ -656,13 +649,6 @@
     // --- CONFIGURAZIONE ---
     const GA_ID = 'G-0N07L43HDN';
 
-    // Grafico radar: valori da 0 a 100
-    const skillsChartData = {
-        labels: ["Project management", "Tech knowledge", "Coding", "Problem Solving", "Analytics", "E-commerce"],
-        data: [80, 80, 50, 95, 65, 75]
-    };
-
-    let myRadarChart;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -736,7 +722,6 @@
     // --- AVVIO ---
     document.addEventListener("DOMContentLoaded", () => {
         startTerminalAnimation();
-        initChart();
         setupEmail();
 
         document.querySelectorAll('[data-track]').forEach(a =>
@@ -788,75 +773,6 @@
         });
     }
 
-    // --- GRAFICO SKILL ---
-    function chartColors(isLight) {
-        return {
-            color: isLight ? 'rgba(0, 86, 179, ' : 'rgba(187, 134, 252, ',
-            grid: isLight ? '#dddddd' : '#444444',
-            point: isLight ? '#0056b3' : '#ffffff',
-            label: isLight ? '#555' : '#d1d1d1'
-        };
-    }
-
-    function initChart() {
-        const canvas = document.getElementById('skillsChart');
-        if (typeof Chart === 'undefined') { canvas.closest('.chart-wrapper').style.display = 'none'; return; }
-
-        canvas.setAttribute('aria-label', 'Autovalutazione delle competenze (su 100): ' +
-            skillsChartData.labels.map((l, i) => `${l} ${skillsChartData.data[i]}`).join(', '));
-
-        const c = chartColors(document.body.classList.contains('light-theme'));
-        myRadarChart = new Chart(canvas.getContext('2d'), {
-            type: 'radar',
-            data: {
-                labels: skillsChartData.labels,
-                datasets: [{
-                    label: 'Skill Level',
-                    data: skillsChartData.data,
-                    backgroundColor: c.color + '0.2)',
-                    borderColor: c.color + '1)',
-                    pointBackgroundColor: c.point,
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: c.color + '1)',
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: reduceMotion ? false : undefined,
-                layout: { padding: 10 },
-                scales: {
-                    r: {
-                        angleLines: { color: c.grid },
-                        grid: { color: c.grid },
-                        pointLabels: { color: c.label, font: { size: 11, family: "'Inter', sans-serif" } },
-                        ticks: { display: false, backdropColor: 'transparent' },
-                        suggestedMin: 0,
-                        suggestedMax: 100
-                    }
-                },
-                plugins: { legend: { display: false } }
-            }
-        });
-    }
-
-    function updateChartTheme(isLight) {
-        if (!myRadarChart) return;
-        const c = chartColors(isLight);
-        const ds = myRadarChart.data.datasets[0];
-        ds.backgroundColor = c.color + '0.2)';
-        ds.borderColor = c.color + '1)';
-        ds.pointBackgroundColor = c.point;
-        ds.pointHoverBorderColor = c.color + '1)';
-        const r = myRadarChart.options.scales.r;
-        r.angleLines.color = c.grid;
-        r.grid.color = c.grid;
-        r.pointLabels.color = c.label;
-        myRadarChart.update();
-    }
-
     // --- NAVIGAZIONE (il PDF si carica solo quando si apre la sezione CV) ---
     function showSection(id, el) {
         document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
@@ -877,7 +793,6 @@
         const isLight = document.body.classList.contains('light-theme');
         document.getElementById('theme-icon').setAttribute('href', isLight ? '#i-moon' : '#i-sun');
         trackEvent('theme_change', { 'mode': isLight ? 'light' : 'dark' });
-        updateChartTheme(isLight);
     }
 </script>
 </body>
