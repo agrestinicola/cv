@@ -2,7 +2,7 @@
 
 **Digital Technologies Specialist** · Digital project management | E-commerce | Integrazioni di sistema
 
-[Sito](https://www.nicolaagresti.it) / [LinkedIn](https://www.linkedin.com/in/nicolaagresti/) / [CV in PDF](https://www.nicolaagresti.it/CV_AgrestiNicola.pdf)
+[Sito](https://www.nicolaagresti.it) / [LinkedIn](https://www.linkedin.com/in/nicolaagresti/) / [CV su richiesta](https://www.nicolaagresti.it/#contatti)
 
 _Professionista digitale con 6 anni di esperienza nell'e-commerce e nelle integrazioni di sistema; laureato in Informatica. Dal 2024 coordino progetti digitali end-to-end, dalla raccolta dei requisiti al rilascio, con partner di sviluppo e agenzie esterne in modalità Agile. Sono il riferimento tecnico di un ecosistema e-commerce internazionale su Adobe Commerce, integrato con SAP S/4HANA Cloud, PIM/DAM, CRM e marketplace._
 
@@ -31,4 +31,4 @@ Italiano (madrelingua) · Inglese (B2)
 
 ---
 
-<sub>Sito statico pubblicato con GitHub Pages dal branch `gh-pages`: `index.html` (contenuti), `privacy.html` (informativa privacy e cookie), `CV_AgrestiNicola.pdf`.</sub>
+<sub>Sito statico pubblicato con GitHub Pages dal branch `gh-pages`: `index.html` (contenuti), `privacy.html` (informativa privacy e cookie), `404.html`. Il modulo Contatti usa Google Apps Script: codice e istruzioni in `_apps-script/` (cartella non pubblicata sul sito).</sub>

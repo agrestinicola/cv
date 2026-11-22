@@ -30,8 +30,8 @@
 
 ## Link
 
-- [Profilo completo](https://www.nicolaagresti.it/): esperienze, progetti, competenze e contatti
-- [CV in PDF](https://www.nicolaagresti.it/CV_AgrestiNicola.pdf)
+- [Profilo completo](https://www.nicolaagresti.it/): esperienze, progetti e competenze
+- [Contatti](https://www.nicolaagresti.it/#contatti): modulo per richiedere il CV in PDF o il numero di telefono
 - [LinkedIn](https://www.linkedin.com/in/nicolaagresti/)
 
 Ultimo aggiornamento: 22 novembre 2026
