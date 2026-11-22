@@ -345,6 +345,42 @@
         }
         .cookie-btn:hover { background: var(--accent); color: var(--bg-body); }
 
+        /* --- 9b. INFORMATIVA PRIVACY IN FINESTRA --- */
+        .privacy-dialog {
+            width: min(680px, calc(100% - 32px)); max-height: min(85vh, 900px);
+            margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 16px;
+            background: var(--bg-card); color: var(--text-main);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); overflow: hidden;
+        }
+        .privacy-dialog[open] { display: flex; flex-direction: column; animation: dialogIn 0.25s var(--ease-smooth); }
+        .privacy-dialog::backdrop { background: rgba(0,0,0,0.6); }
+        @keyframes dialogIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .privacy-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+        }
+        .privacy-head h2 { font-size: 1.05rem; line-height: 1.3; }
+        .privacy-close {
+            background: none; border: none; color: var(--text-sub); font-size: 1.3rem; cursor: pointer;
+            padding: 6px; border-radius: 8px; display: flex; flex-shrink: 0;
+        }
+        .privacy-close:hover { color: var(--accent); background: var(--bg-input); }
+        .privacy-content { padding: 16px 20px 24px; overflow-y: auto; overscroll-behavior: contain; line-height: 1.6; }
+        .privacy-content .updated { color: var(--text-sub); font-size: 0.8rem; margin-bottom: 4px; }
+        .privacy-content h3 { font-size: 0.98rem; margin: 20px 0 6px; }
+        .privacy-content p, .privacy-content li { color: var(--text-sub); font-size: 0.9rem; }
+        .privacy-content p + p { margin-top: 8px; }
+        .privacy-content ul { list-style: disc outside; padding-left: 20px; margin: 6px 0 0; }
+        .privacy-content li { margin-bottom: 6px; }
+        .privacy-content strong { color: var(--text-main); }
+        .privacy-content a { text-decoration: underline; }
+        .privacy-content .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+        .privacy-content table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.8rem; }
+        .privacy-content th, .privacy-content td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-sub); }
+        .privacy-content th { color: var(--text-main); }
+        .privacy-content tr:last-child td { border-bottom: none; }
+        .privacy-content code { font-family: 'Fira Code', monospace; font-size: 0.85em; color: var(--text-main); }
+
         /* --- 10. NAVBAR --- */
         .nav-bar {
             position: fixed; bottom: 0; left: 0; width: 100%;
@@ -386,7 +422,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .content-section.active { animation: none; }
+            .content-section.active, .privacy-dialog[open] { animation: none; }
         }
     </style>
 
@@ -406,6 +442,7 @@
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
 
 <div class="app-container">
@@ -683,6 +720,17 @@
     </div>
 </div>
 
+<!-- Informativa privacy in finestra: il testo viene caricato da privacy.html (unica fonte da aggiornare) -->
+<dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="privacy-head">
+        <h2 id="privacy-title">Informativa privacy e cookie</h2>
+        <button type="button" class="privacy-close" onclick="closePrivacy()" aria-label="Chiudi l'informativa">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+    </div>
+    <div id="privacy-content" class="privacy-content"><p>Caricamento…</p></div>
+</dialog>
+
 <script>
     // --- CONFIGURAZIONE ---
     const GA_ID = 'G-0N07L43HDN';
@@ -752,6 +800,65 @@
     if (consent === 'granted') loadAnalytics();
     else clearAnalyticsCookies(); // rimuove anche i cookie lasciati dalla versione precedente del sito
     if (consent === null || location.hash === '#cookie') openCookieBanner();
+
+    // --- INFORMATIVA PRIVACY IN FINESTRA ---
+    // I link a privacy.html si aprono qui sopra al sito; il testo arriva dalla pagina privacy.html.
+    // Senza JavaScript, o con Ctrl/Cmd+clic, si apre la pagina normale.
+    let privacyLoaded = false;
+    let privacyOpener = null;
+
+    async function openPrivacy() {
+        const dialog = document.getElementById('privacy-dialog');
+        if (typeof dialog.showModal !== 'function') { location.href = 'privacy.html'; return; }
+        const content = document.getElementById('privacy-content');
+        privacyOpener = document.activeElement;
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+        content.scrollTop = 0;
+        if (privacyLoaded) return;
+        try {
+            const res = await fetch('privacy.html');
+            if (!res.ok) throw new Error(res.status);
+            const main = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('main');
+            main.querySelector('.back')?.remove();
+            main.querySelector('h1')?.remove();
+            main.querySelectorAll('h2').forEach(h => {
+                const h3 = document.createElement('h3');
+                h3.innerHTML = h.innerHTML;
+                h.replaceWith(h3);
+            });
+            content.replaceChildren(...main.childNodes);
+            privacyLoaded = true;
+        } catch (e) {
+            content.innerHTML = '<p>Non riesco a caricare l\'informativa qui. <a href="privacy.html">Aprila in una pagina separata</a>.</p>';
+        }
+    }
+
+    function closePrivacy() { document.getElementById('privacy-dialog').close(); }
+
+    (function setupPrivacyDialog() {
+        const dialog = document.getElementById('privacy-dialog');
+        dialog.addEventListener('close', () => {
+            document.documentElement.style.overflow = '';
+            if (privacyOpener && privacyOpener.focus) privacyOpener.focus();
+        });
+        // Clic sullo sfondo scuro: chiude
+        dialog.addEventListener('click', e => { if (e.target === dialog) closePrivacy(); });
+        // Dentro l'informativa, "apri le preferenze cookie" apre il banner senza ricaricare
+        document.getElementById('privacy-content').addEventListener('click', e => {
+            if (!e.target.closest('a[href$="#cookie"]')) return;
+            e.preventDefault();
+            closePrivacy();
+            openCookieBanner();
+        });
+        // Tutti i link a privacy.html del sito aprono la finestra
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href="privacy.html"]');
+            if (!a || dialog.contains(a) || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            openPrivacy();
+        });
+    })();
 
     function trackEvent(name, params) {
         if (analyticsOn && typeof window.gtag === 'function') gtag('event', name, params);
