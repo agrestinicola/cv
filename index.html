@@ -103,9 +103,9 @@
             --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
             --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
 
-            --term-key: #5af78e;
-            --term-next: #ffbd2e;
-            --term-cta: #bb86fc;
+            --code-ok: #5af78e;
+            --json-key: #bb86fc;
+            --json-punct: #8b8b8b;
             --ok: #4cd987;
             --err: #ff7b7b;
         }
@@ -122,9 +122,9 @@
             --terminal-bg: #ffffff;
             --terminal-header: #e0e0e0;
             --shadow: rgba(0,0,0,0.05);
-            --term-key: #008000;
-            --term-next: #a35f00;
-            --term-cta: #0056b3;
+            --code-ok: #0a7d2c;
+            --json-key: #0056b3;
+            --json-punct: #8a8a8a;
             --ok: #1e7d3c;
             --err: #c0392b;
         }
@@ -161,7 +161,7 @@
             padding-bottom: 140px;
         }
 
-        /* --- 3. HEADER TERMINAL STYLE --- */
+        /* --- 3. INTESTAZIONE: finestra con la "risposta API" --- */
         header { padding: 40px 20px 20px 20px; text-align: center; position: relative; }
 
         .terminal-window {
@@ -177,47 +177,63 @@
         .terminal-header {
             background: var(--terminal-header);
             padding: 8px 12px;
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
             border-bottom: 1px solid var(--border);
         }
 
-        .terminal-controls { display: flex; gap: 8px; }
+        .terminal-controls { display: flex; gap: 8px; flex-shrink: 0; }
         .dot { width: 11px; height: 11px; border-radius: 50%; }
         .dot.red { background: #ff5f56; }
         .dot.yellow { background: #ffbd2e; }
         .dot.green { background: #27c93f; }
 
-        .terminal-actions { display: flex; align-items: center; gap: 12px; }
+        .terminal-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .bar-icon {
             color: var(--text-sub); font-size: 1.1rem; background: none; border: none; cursor: pointer;
             transition: color 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; padding: 4px;
         }
         .bar-icon:hover { color: var(--accent); transform: scale(1.1); }
 
-        .terminal-body {
-            padding: 20px;
-            font-family: 'Fira Code', 'Courier New', monospace;
-            font-size: 0.95rem; min-height: 130px;
-            line-height: 1.5; white-space: nowrap; overflow: hidden;
+        /* Barra dell'indirizzo con la richiesta */
+        .api-url {
+            flex: 1; min-width: 0; text-align: left;
+            font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.75rem; color: var(--text-sub);
+            background: var(--terminal-bg); border: 1px solid var(--border); border-radius: 6px;
+            padding: 3px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
+        .api-method { color: var(--code-ok); font-weight: 600; margin-right: 6px; }
 
-        .cmd-line { display: block; margin-bottom: 6px; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; font-size: inherit; font-weight: inherit; }
-        .cmd-line::before { content: attr(data-prompt); color: var(--text-sub); opacity: 0.5; margin-right: 8px; font-weight: 300; }
-        .key-label { font-weight: bold; margin-right: 4px; }
-        .key-asis { color: var(--term-key); }
-        .key-tobe { color: var(--term-next); }
-        .value-next { color: var(--term-next); font-weight: bold; }
-        .cta-text { color: var(--term-cta); font-weight: bold; font-style: italic; margin-top: 6px; display: inline-block; }
-        .cursor::after { content: '█'; animation: blink 1s step-end infinite; color: var(--accent); margin-left: 2px; font-size: 0.8em; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        /* Il testo del terminale è nell'HTML (per Google); con JavaScript attivo viene "digitato" */
-        .js .tw { visibility: hidden; }
+        /* Corpo: stato della risposta e JSON */
+        .api-body {
+            padding: 16px 20px 20px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.88rem; line-height: 1.6; color: var(--text-main);
+        }
+        .api-status { font-size: 0.75rem; color: var(--text-sub); margin-bottom: 10px; }
+        .api-code { color: var(--code-ok); font-weight: 600; }
+        .api-code.pending { color: var(--text-sub); }
+        .js .api-code:not(.ready) { visibility: hidden; }
+
+        /* Righe JSON: a capo "morbido" con rientro, come in un editor */
+        .jl { padding-left: 2ch; text-indent: -2ch; }
+        .jl.l1 { padding-left: 4ch; }
+        .jp { color: var(--json-punct); }
+        .jkey { color: var(--json-key); }
+        .jkey::before, .jkey::after, .jstr::before, .jstr::after { content: '"'; color: var(--json-punct); }
+        .jstr { white-space: nowrap; }
+        .api-body h1 { display: inline; font: inherit; font-weight: 700; }
+        .api-body a.jstr { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+        .api-body a.jstr:hover { color: var(--accent); }
+
+        /* Con JavaScript le righe compaiono in sequenza, come una risposta che arriva */
+        .reveal { transition: opacity 0.35s ease, transform 0.35s ease; }
+        .js .reveal { opacity: 0; transform: translateY(4px); }
+        .js .reveal.on { opacity: 1; transform: none; }
 
         @media (max-width: 480px) {
             header { padding: 25px 15px 10px 15px; }
-            .terminal-body { padding: 15px 12px; font-size: clamp(0.7rem, 3.5vw, 0.9rem); line-height: 1.4; }
-            .cmd-line { margin-bottom: 4px; }
-            .cta-text { margin-top: 8px; font-size: 0.95em; }
+            .api-body { padding: 14px 14px 16px; font-size: 0.78rem; }
+            .api-url { font-size: 0.7rem; padding: 3px 8px; }
         }
 
         /* --- 4. SEZIONI --- */
@@ -402,6 +418,7 @@
                     <span class="dot yellow"></span>
                     <span class="dot green"></span>
                 </div>
+                <div class="api-url"><span class="api-method">GET</span>/api/nicola-agresti</div>
                 <div class="terminal-actions">
                     <button type="button" class="bar-icon" onclick="toggleTheme()" aria-label="Cambia tema">
                         <svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-sun"/></svg>
@@ -412,13 +429,17 @@
                 </div>
             </div>
 
-            <!-- TERMINALE: modifica direttamente i testi qui sotto.
-                 data-speed = millisecondi per carattere, data-delay = pausa prima della riga -->
-            <div class="terminal-body" lang="en">
-                <h1 class="cmd-line" data-prompt=">"><span class="tw" data-speed="30">Hi, I'm Nicola Agresti!</span></h1>
-                <p class="cmd-line" data-prompt="$"><span class="key-label key-asis">As is</span> = <span class="tw" data-speed="25" data-delay="200">Digital Technologies Specialist</span></p>
-                <p class="cmd-line" data-prompt="$"><span class="key-label key-tobe">To be</span> = <span class="tw value-next" data-speed="30">[rimosso]</span></p>
-                <p class="cmd-line" data-prompt=">"><span class="tw cta-text" data-speed="25" data-delay="100" data-keep-cursor>Contact me to unlock the next level...</span></p>
+            <!-- RISPOSTA API: modifica direttamente i testi qui sotto.
+                 Le virgolette di chiavi e valori sono aggiunte dal CSS (classi jkey e jstr). -->
+            <div class="api-body">
+                <p class="api-status"><span class="api-code" id="api-code">200 OK</span> · application/json</p>
+                <div class="jl reveal"><span class="jp">{</span></div>
+                <div class="jl l1 reveal"><span class="jkey">nome</span><span class="jp">: </span><h1 class="jstr">Nicola Agresti</h1><span class="jp">,</span></div>
+                <div class="jl l1 reveal"><span class="jkey">ruolo</span><span class="jp">: </span><span class="jstr">Digital Technologies Specialist</span><span class="jp">,</span></div>
+                <div class="jl l1 reveal"><span class="jkey">ambiti</span><span class="jp">: [</span><span class="jstr">Digital project management</span><span class="jp">, </span><span class="jstr">E-commerce</span><span class="jp">, </span><span class="jstr">Integrazioni di sistema</span><span class="jp">],</span></div>
+                <div class="jl l1 reveal"><span class="jkey">sede</span><span class="jp">: </span><span class="jstr">Vicenza, Italia</span><span class="jp">,</span></div>
+                <div class="jl l1 reveal"><span class="jkey">disponibilita</span><span class="jp">: </span><a class="jstr" href="#contatti" onclick="showSection('contatti'); return false;">su richiesta</a></div>
+                <div class="jl reveal"><span class="jp">}</span></div>
             </div>
         </div>
     </header>
@@ -738,7 +759,7 @@
 
     // --- AVVIO ---
     document.addEventListener("DOMContentLoaded", () => {
-        startTerminalAnimation();
+        startApiAnimation();
         setupContactForm();
 
         document.querySelectorAll('[data-track]').forEach(a =>
@@ -751,24 +772,24 @@
         }
     });
 
-    // --- ANIMAZIONE TERMINALE ---
-    // Il testo è già nell'HTML: qui viene cancellato e ridigitato carattere per carattere
-    async function startTerminalAnimation() {
-        const lines = [...document.querySelectorAll('.terminal-body .tw')];
-        if (reduceMotion) { lines.forEach(el => el.style.visibility = 'visible'); return; }
-
-        const texts = lines.map(el => el.textContent);
-        lines.forEach(el => { el.textContent = ''; el.style.visibility = 'visible'; });
-
-        for (let i = 0; i < lines.length; i++) {
-            const el = lines[i];
-            await sleep(Number(el.dataset.delay || 0));
-            el.classList.add('cursor');
-            for (const ch of texts[i]) {
-                el.textContent += ch;
-                await sleep(Number(el.dataset.speed || 30));
-            }
-            if (!('keepCursor' in el.dataset)) el.classList.remove('cursor');
+    // --- ANIMAZIONE "RISPOSTA API" ---
+    // Il testo è già nell'HTML: la richiesta resta "in attesa" per un attimo, poi le righe compaiono in sequenza
+    async function startApiAnimation() {
+        const code = document.getElementById('api-code');
+        const lines = [...document.querySelectorAll('.api-body .reveal')];
+        if (reduceMotion) {
+            code.classList.add('ready');
+            lines.forEach(l => l.classList.add('on'));
+            return;
+        }
+        code.textContent = '···';
+        code.classList.add('pending', 'ready');
+        await sleep(550);
+        code.textContent = '200 OK';
+        code.classList.remove('pending');
+        for (const l of lines) {
+            l.classList.add('on');
+            await sleep(70);
         }
     }
 
