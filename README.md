@@ -31,4 +31,4 @@ Italiano (madrelingua) · Inglese (B2)
 
 ---
 
-<sub>Sito statico pubblicato con GitHub Pages dal branch `gh-pages`: `index.html` (contenuti), `privacy.html` (informativa privacy e cookie), `404.html`. Il modulo Contatti usa Google Apps Script: codice e istruzioni in `_apps-script/` (cartella non pubblicata sul sito).</sub>
+<sub>Sito statico pubblicato con GitHub Pages dal branch `gh-pages`: `index.html` (contenuti), `privacy.html` (informativa privacy e cookie), `404.html`. Font Inter e Fira Code ospitati in `fonts/` (licenza SIL OFL, testi inclusi). Il modulo Contatti usa Google Apps Script: codice e istruzioni in `_apps-script/` (cartella non pubblicata sul sito).</sub>

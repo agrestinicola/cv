@@ -30,9 +30,11 @@
 
     <script>document.documentElement.classList.add('js');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#121212">
+
+    <!-- Font ospitati sul sito (cartella fonts/, licenza SIL OFL): scaricati subito, senza bloccare la pagina -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Google Analytics NON viene caricato qui: parte solo dopo il consenso (vedi script in fondo) -->
 
@@ -86,12 +88,25 @@
     </script>
 
     <style>
+        /* --- 0. FONT (variabili, solo caratteri latini) ---
+           font-display: optional = se il font non è pronto subito si usa quello di sistema,
+           così il testo non "salta" quando il font arriva (nessuno spostamento del layout). */
+        @font-face {
+            font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: optional;
+            src: url(fonts/inter-latin.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: optional;
+            src: url(fonts/fira-code-latin.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
         /* --- 1. VARIABILI & TEMA --- */
         :root {
             /* DARK MODE */
             --bg-body: #121212;
             --bg-card: #1e1e1e;
-            --bg-nav: #161616;
             --bg-input: #2d2d2d;
             --text-main: #ffffff;
             --text-sub: #d1d1d1;
@@ -113,7 +128,6 @@
         body.light-theme {
             --bg-body: #f4f4f9;
             --bg-card: #ffffff;
-            --bg-nav: #ffffff;
             --bg-input: #f0f0f5;
             --text-main: #222222;
             --text-sub: #555555;
@@ -238,7 +252,9 @@
 
         /* --- 4. SEZIONI --- */
         .content-section { display: none; padding: 0 20px; margin-top: 20px; }
-        .content-section.active { display: block; animation: slideUpFade 0.5s var(--ease-smooth) forwards; }
+        .content-section.active { display: block; }
+        /* L'animazione parte solo quando si cambia sezione, non al primo caricamento (che resta immediato) */
+        .content-section.enter { animation: slideUpFade 0.5s var(--ease-smooth) forwards; }
         @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(20px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
         .section-title {
@@ -251,7 +267,6 @@
         .card {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
             padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px var(--shadow);
-            transition: transform 0.2s ease;
         }
 
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 5px; }
@@ -422,7 +437,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .content-section.active, .privacy-dialog[open] { animation: none; }
+            .content-section.enter, .privacy-dialog[open] { animation: none; }
         }
     </style>
 
@@ -891,12 +906,12 @@
         }
         code.textContent = '···';
         code.classList.add('pending', 'ready');
-        await sleep(550);
+        await sleep(350);
         code.textContent = '200 OK';
         code.classList.remove('pending');
         for (const l of lines) {
             l.classList.add('on');
-            await sleep(70);
+            await sleep(60);
         }
     }
 
@@ -960,7 +975,13 @@
 
     // --- NAVIGAZIONE ---
     function showSection(id, track = true) {
-        document.querySelectorAll('.content-section').forEach(s => s.classList.toggle('active', s.id === id));
+        document.querySelectorAll('.content-section').forEach(s => {
+            s.classList.toggle('active', s.id === id);
+            s.classList.remove('enter');
+        });
+        const shown = document.getElementById(id);
+        void shown.offsetWidth; // riavvia l'animazione d'ingresso
+        shown.classList.add('enter');
         document.querySelectorAll('.nav-item').forEach(i => i.classList.toggle('active', i.dataset.section === id));
         window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         if (track) trackEvent('page_view', { 'page_title': id, 'page_location': location.origin + location.pathname + '#' + id });
@@ -970,6 +991,7 @@
         document.body.classList.toggle('light-theme');
         const isLight = document.body.classList.contains('light-theme');
         document.getElementById('theme-icon').setAttribute('href', isLight ? '#i-moon' : '#i-sun');
+        document.querySelector('meta[name="theme-color"]').content = isLight ? '#f4f4f9' : '#121212';
         trackEvent('theme_change', { 'mode': isLight ? 'light' : 'dark' });
     }
 </script>
