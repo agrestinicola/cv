@@ -2,29 +2,55 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="CV Digitale di Nicola Agresti - Digital Technologies Specialist">
-    <title>Nicola Agresti - CV</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicola Agresti – Digital Technologies Specialist</title>
+    <meta name="description" content="CV digitale di Nicola Agresti, Digital Technologies Specialist: digital project management, e-commerce e integrazioni di sistema.">
+    <link rel="canonical" href="https://www.nicolaagresti.it/">
+
+    <!-- Anteprima quando il link viene condiviso (LinkedIn, WhatsApp, ecc.) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://www.nicolaagresti.it/">
+    <meta property="og:title" content="Nicola Agresti – Digital Technologies Specialist">
+    <meta property="og:description" content="Digital project management, e-commerce e integrazioni di sistema: esperienze, progetti e CV in PDF.">
+    <meta property="og:image" content="https://www.nicolaagresti.it/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="629">
+    <meta property="og:locale" content="it_IT">
+    <meta property="profile:first_name" content="Nicola">
+    <meta property="profile:last_name" content="Agresti">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+
+    <script>document.documentElement.classList.add('js');</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
-    <meta property="og:image" content="https://www.nicolaagresti.it/social-preview.jpg">
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0N07L43HDN"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0N07L43HDN');
-    </script>
 
-    <script src="dati.js" defer></script>
+    <!-- Chart.js: versione fissa + controllo di integrità (SRI). Per aggiornarla serve un nuovo hash. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
+
+    <!-- Google Analytics NON viene caricato qui: parte solo dopo il consenso (vedi script in fondo) -->
+
+    <!-- Dati strutturati per i motori di ricerca -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nicola Agresti",
+        "jobTitle": "Digital Technologies Specialist",
+        "description": "Digital project management, e-commerce e integrazioni di sistema",
+        "url": "https://www.nicolaagresti.it/",
+        "image": "https://www.nicolaagresti.it/profile.jpg",
+        "worksFor": { "@type": "Organization", "name": "Passione Beauty S.p.A." },
+        "address": { "@type": "PostalAddress", "addressLocality": "Vicenza", "addressCountry": "IT" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Verona" },
+        "knowsAbout": ["Digital project management", "E-commerce", "Integrazioni di sistema", "Adobe Commerce", "SAP S/4HANA Cloud", "PIM/DAM", "HubSpot", "Metodologia Agile"],
+        "knowsLanguage": ["it", "en"],
+        "sameAs": ["https://www.linkedin.com/in/nicolaagresti/", "https://github.com/agrestinicola"]
+    }
+    </script>
 
     <style>
         /* --- 1. VARIABILI & TEMA --- */
@@ -33,9 +59,9 @@
             --bg-body: #121212;
             --bg-card: #1e1e1e;
             --bg-nav: #161616;
-            --bg-input: #2d2d2d; 
+            --bg-input: #2d2d2d;
             --text-main: #ffffff;
-            --text-sub: #d1d1d1; 
+            --text-sub: #d1d1d1;
             --accent: #bb86fc;
             --border: #333333;
             --terminal-bg: #000000;
@@ -43,10 +69,10 @@
             --shadow: rgba(0,0,0,0.5);
             --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
             --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
-            
-            --term-key: #5af78e; 
-            --term-lock: #ff5f56; 
-            --term-cta: #bb86fc; 
+
+            --term-key: #5af78e;
+            --term-lock: #ff5f56;
+            --term-cta: #bb86fc;
 
             /* Variabili Grafico (Dark) */
             --chart-grid: #444444;
@@ -70,22 +96,23 @@
             --term-lock: #cc0000;
             --term-cta: #0056b3;
 
-             /* Variabili Grafico (Light) */
-             --chart-grid: #dddddd;
-             --chart-point: #0056b3;
-             --chart-divider: #eeeeee;
+            /* Variabili Grafico (Light) */
+            --chart-grid: #dddddd;
+            --chart-point: #0056b3;
+            --chart-divider: #eeeeee;
         }
 
         /* --- 2. BASE --- */
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        button, a { touch-action: manipulation; }
 
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
             line-height: 1.5;
-            overscroll-behavior-y: none; 
+            overscroll-behavior-y: none;
             transition: background-color 0.4s ease, color 0.4s ease;
         }
 
@@ -93,12 +120,18 @@
         ul { list-style-position: inside; margin-left: 5px; }
         li { margin-bottom: 5px; color: var(--text-sub); font-size: 0.95rem; }
 
+        /* Icone SVG (sostituiscono Font Awesome) */
+        .icon {
+            width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.125em;
+            fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        }
+
         .app-container {
             max-width: 650px;
             margin: 0 auto;
             min-height: 100vh;
             position: relative;
-            padding-bottom: 140px; 
+            padding-bottom: 140px;
         }
 
         /* --- 3. HEADER TERMINAL STYLE --- */
@@ -129,7 +162,7 @@
 
         .terminal-actions { display: flex; align-items: center; gap: 12px; }
         .bar-icon {
-            color: var(--text-sub); font-size: 1rem; background: none; border: none; cursor: pointer;
+            color: var(--text-sub); font-size: 1.1rem; background: none; border: none; cursor: pointer;
             transition: color 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; padding: 4px;
         }
         .bar-icon:hover { color: var(--accent); transform: scale(1.1); }
@@ -137,12 +170,12 @@
         .terminal-body {
             padding: 20px;
             font-family: 'Fira Code', 'Courier New', monospace;
-            font-size: 0.95rem; min-height: 130px; 
+            font-size: 0.95rem; min-height: 130px;
             line-height: 1.5; white-space: nowrap; overflow: hidden;
         }
 
-        .cmd-line { display: block; margin-bottom: 6px; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; }
-        .prompt { color: var(--text-sub); opacity: 0.5; margin-right: 8px; font-weight: 300; }
+        .cmd-line { display: block; margin-bottom: 6px; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; font-size: inherit; font-weight: inherit; }
+        .cmd-line::before { content: attr(data-prompt); color: var(--text-sub); opacity: 0.5; margin-right: 8px; font-weight: 300; }
         .key-label { font-weight: bold; margin-right: 4px; }
         .key-asis { color: var(--term-key); }
         .key-tobe { color: var(--term-lock); }
@@ -150,6 +183,8 @@
         .cta-text { color: var(--term-cta); font-weight: bold; font-style: italic; margin-top: 6px; display: inline-block; }
         .cursor::after { content: '█'; animation: blink 1s step-end infinite; color: var(--accent); margin-left: 2px; font-size: 0.8em; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        /* Il testo del terminale è nell'HTML (per Google); con JavaScript attivo viene "digitato" */
+        .js .tw { visibility: hidden; }
 
         @media (max-width: 480px) {
             header { padding: 25px 15px 10px 15px; }
@@ -176,7 +211,7 @@
             padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px var(--shadow);
             transition: transform 0.2s ease;
         }
-        
+
         /* CHART CONTAINER STYLE (Centrato e Responsivo) */
         .chart-wrapper {
             margin-top: 20px;
@@ -185,14 +220,14 @@
             width: 100%;
             display: flex;
             align-items: center;
-            justify-content: center; /* Centra il grafico orizzontalmente */
+            justify-content: center;
         }
 
         .chart-container {
             position: relative;
-            height: 250px; /* Altezza ottimale */
+            height: 250px;
             width: 100%;
-            max-width: 400px; /* Non diventerà mai troppo largo su desktop */
+            max-width: 400px;
             margin: 0 auto;
         }
 
@@ -201,7 +236,31 @@
         .card-subtitle { font-size: 0.9rem; color: var(--accent); font-weight: 600; display: block; width: 100%; margin-bottom: 8px;}
         .card-date { font-size: 0.75rem; color: var(--text-sub); background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 6px; font-weight: 500; white-space: nowrap;}
         body.light-theme .card-date { background: rgba(0,0,0,0.06); }
+        .edu-date { display: inline-block; margin-top: 8px; }
         .tech-stack { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-sub); line-height: 1.4; }
+
+        /* Chi sono: ambiti e sede */
+        .about-focus { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+        .about-location { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 14px; }
+        .about-location .icon { margin-right: 4px; }
+
+        /* Esperienza: intro, sottotitoli, progetti */
+        .job-intro { font-size: 0.95rem; color: var(--text-main); margin-bottom: 12px; }
+        .job-subhead { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-main); margin: 14px 0 8px; }
+        .job-subhead:first-of-type { margin-top: 0; }
+        .card li strong { color: var(--text-main); }
+
+        /* Competenze */
+        .skill-group + .skill-group { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .skill-group h3 { font-size: 0.95rem; margin-bottom: 8px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; }
+        .chips li {
+            margin: 0; font-size: 0.8rem; line-height: 1.3; color: var(--text-sub);
+            background: var(--bg-input); border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: 999px;
+        }
+
+        .lang-list { list-style: none; margin: 0; }
 
         /* --- 6. CONTATTI --- */
         .contact-row { display: flex; gap: 10px; align-items: center; }
@@ -214,36 +273,65 @@
             width: 50px; height: 50px; background: var(--bg-input);
             border: 1px solid var(--border); border-radius: 12px;
             color: var(--text-main); display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 1.1rem; transition: all 0.2s var(--ease-spring);
+            cursor: pointer; font-size: 1.15rem; transition: all 0.2s var(--ease-spring);
             flex-shrink: 0; padding: 0;
         }
         .btn-icon-square:hover { border-color: var(--accent); color: var(--accent); background: rgba(187, 134, 252, 0.1); }
         .btn-icon-square:active { transform: scale(0.9); }
 
         /* --- 7. PDF VIEWER --- */
+        .cv-hint { margin-bottom: 15px; font-size: 0.95rem; color: var(--text-sub); }
         .pdf-container {
             width: 100%; height: 550px; border: 1px solid var(--border);
             border-radius: 16px; overflow: hidden; margin-top: 20px;
-            position: relative; z-index: 1; margin-bottom: 25px; 
+            position: relative; z-index: 1; margin-bottom: 25px;
         }
+        .pdf-container iframe { width: 100%; height: 100%; border: none; }
         .btn-round-floating {
             display: flex; align-items: center; justify-content: center;
             width: 60px; height: 60px; background: var(--bg-card); color: var(--accent);
             border: 2px solid var(--accent); border-radius: 50%; font-size: 1.5rem;
-            margin: 0 auto; 
+            margin: 0 auto;
             box-shadow: 0 6px 15px rgba(0,0,0,0.3);
             transition: all 0.2s var(--ease-spring); cursor: pointer;
         }
         .btn-round-floating:hover { background: var(--accent); color: #ffffff; transform: translateY(-3px) scale(1.05); }
         .btn-round-floating:active { transform: scale(0.95); }
 
-        /* --- 8. NAVBAR --- */
+        /* --- 8. FOOTER --- */
+        .site-footer { text-align: center; font-size: 0.8rem; color: var(--text-sub); padding: 10px 20px 0; }
+        .site-footer a, .link-btn { color: var(--text-sub); text-decoration: underline; text-underline-offset: 2px; }
+        .link-btn { background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+        .site-footer a:hover, .link-btn:hover { color: var(--accent); }
+
+        /* --- 9. BANNER COOKIE --- */
+        .cookie-banner {
+            position: fixed; left: 50%; transform: translateX(-50%);
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            width: calc(100% - 32px); max-width: 560px;
+            background: var(--bg-card); color: var(--text-main);
+            border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+            z-index: 2147483647; font-size: 0.85rem; line-height: 1.45;
+        }
+        .cookie-banner[hidden] { display: none; }
+        .cookie-banner p { color: var(--text-sub); margin-bottom: 12px; }
+        .cookie-banner p a { text-decoration: underline; }
+        .cookie-actions { display: flex; gap: 10px; }
+        .cookie-btn {
+            flex: 1; padding: 10px 14px; border-radius: 10px;
+            border: 1px solid var(--accent); background: transparent; color: var(--accent);
+            font: inherit; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+        }
+        .cookie-btn:hover { background: var(--accent); color: var(--bg-body); }
+
+        /* --- 10. NAVBAR --- */
         .nav-bar {
             position: fixed; bottom: 0; left: 0; width: 100%;
             background: rgba(22, 22, 22, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             display: flex; justify-content: space-around; padding: 12px 0 30px 0;
-            border-top: 1px solid var(--border); z-index: 2147483647; 
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.3); transform: translate3d(0, 0, 100px); 
+            border-top: 1px solid var(--border); z-index: 2147483647;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3); transform: translate3d(0, 0, 100px);
         }
         body.light-theme .nav-bar { background: rgba(255, 255, 255, 0.95); }
 
@@ -253,11 +341,11 @@
             flex: 1; position: relative; transition: color 0.3s ease;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
-        .nav-item i { font-size: 1.4rem; margin-bottom: 5px; transition: transform 0.3s var(--ease-spring); }
+        .nav-item .icon { font-size: 1.4rem; margin-bottom: 5px; transition: transform 0.3s var(--ease-spring); }
         .nav-item span { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
-        
+
         .nav-item.active { color: var(--accent); }
-        .nav-item.active i { transform: translateY(-4px) scale(1.1); }
+        .nav-item.active .icon { transform: translateY(-4px) scale(1.1); }
         .nav-item.active span { opacity: 1; }
 
         @media (min-width: 700px) {
@@ -275,249 +363,475 @@
             }
             body.light-theme .nav-bar { background: rgba(255, 255, 255, 0.9); }
             .pdf-container { height: 700px; }
+            .cookie-banner { bottom: 140px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .content-section.active { animation: none; }
         }
     </style>
+
+    <!-- Senza JavaScript: mostra tutte le sezioni una sotto l'altra -->
+    <noscript><style>.content-section { display: block; } .nav-bar, .link-btn, .chart-wrapper { display: none; }</style></noscript>
 </head>
 <body>
 
+<!-- Icone: Feather Icons (MIT, feathericons.com) e Lucide (ISC, lucide.dev) -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
 <div class="app-container">
-    
+
     <header>
         <div class="terminal-window">
             <div class="terminal-header">
-                <div class="terminal-controls">
+                <div class="terminal-controls" aria-hidden="true">
                     <span class="dot red"></span>
                     <span class="dot yellow"></span>
                     <span class="dot green"></span>
                 </div>
                 <div class="terminal-actions">
-                    <button class="bar-icon" onclick="toggleTheme()" aria-label="Cambia tema">
-                        <i class="fas fa-sun" id="theme-icon"></i>
+                    <button type="button" class="bar-icon" onclick="toggleTheme()" aria-label="Cambia tema">
+                        <svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-sun"/></svg>
                     </button>
-                    <a id="lnk-linkedin" target="_blank" class="bar-icon" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
+                    <a href="https://www.linkedin.com/in/nicolaagresti/" target="_blank" rel="noopener" class="bar-icon" aria-label="LinkedIn" data-track="LinkedIn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
                     </a>
-                    <a id="lnk-github" target="_blank" class="bar-icon" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
+                    <a href="https://github.com/agrestinicola" target="_blank" rel="noopener" class="bar-icon" aria-label="GitHub" data-track="GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                     </a>
                 </div>
             </div>
 
-            <div class="terminal-body">
-                <div class="cmd-line">
-                    <span class="prompt">></span> 
-                    <span id="term-greet"></span>
-                </div>
-                <div class="cmd-line">
-                    <span class="prompt">$</span> 
-                    <span class="key-label key-asis" id="lbl-asis"></span> 
-                    = <span id="term-asis"></span>
-                </div>
-                <div class="cmd-line">
-                    <span class="prompt">$</span> 
-                    <span class="key-label key-tobe" id="lbl-tobe"></span> 
-                    = <span id="term-tobe" class="value-encrypted"></span>
-                </div>
-                <div class="cmd-line">
-                    <span class="prompt">></span> 
-                    <span id="term-cta" class="cta-text"></span>
-                </div>
+            <!-- TERMINALE: modifica direttamente i testi qui sotto.
+                 data-speed = millisecondi per carattere, data-delay = pausa prima della riga -->
+            <div class="terminal-body" lang="en">
+                <h1 class="cmd-line" data-prompt=">"><span class="tw" data-speed="30">Hi, I'm Nicola Agresti!</span></h1>
+                <p class="cmd-line" data-prompt="$"><span class="key-label key-asis">As is</span> = <span class="tw" data-speed="25" data-delay="200">Digital Technologies Specialist</span></p>
+                <p class="cmd-line" data-prompt="$"><span class="key-label key-tobe">To be</span> = <span class="tw value-encrypted" data-speed="30">H4X_L3V3L_99 (LOCKED)</span></p>
+                <p class="cmd-line" data-prompt=">"><span class="tw cta-text" data-speed="25" data-delay="100" data-keep-cursor>Contact me to unlock the next level...</span></p>
             </div>
         </div>
     </header>
 
-    <div id="home" class="content-section active">
-        <h2 class="section-title">Chi sono</h2>
-        
-        <div class="card">
-            <p id="u-desc"></p>
-            
-            <div class="chart-wrapper">
-                <div class="chart-container">
-                    <canvas id="skillsChart"></canvas>
+    <main id="main">
+
+        <!-- ===================== PROFILO ===================== -->
+        <section id="home" class="content-section active" aria-labelledby="t-chi-sono">
+            <h2 class="section-title" id="t-chi-sono">Chi sono</h2>
+
+            <div class="card">
+                <p class="about-focus">Digital project management | E-commerce | Integrazioni di sistema</p>
+                <p class="about-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Vicenza, Italia</p>
+                <p>Professionista digitale con 6 anni di esperienza nell'e-commerce e nelle integrazioni di sistema; laureato in Informatica. Dal 2024 coordino progetti digitali end-to-end, dalla raccolta dei requisiti al rilascio, con partner di sviluppo e agenzie esterne in modalità Agile: pianificazione delle attività, monitoraggio dell'avanzamento e coordinamento degli stakeholder. Sono il riferimento tecnico di un ecosistema e-commerce internazionale su Adobe Commerce, integrato con SAP S/4HANA Cloud, PIM/DAM, CRM e marketplace, con attenzione a conversione, performance ed esperienza utente.</p>
+
+                <div class="chart-wrapper">
+                    <div class="chart-container">
+                        <canvas id="skillsChart" role="img"></canvas>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <h2 class="section-title">Contattami</h2>
-        <div class="card">
-            <div class="contact-row">
-                <div id="u-email-display" class="email-display"></div>
-                <button class="btn-icon-square" onclick="copyEmail(this)" aria-label="Copia Email"><i class="far fa-copy"></i></button>
-                <a id="btn-email-send" class="btn-icon-square" aria-label="Invia Email"><i class="far fa-paper-plane"></i></a>
+            <h2 class="section-title">Competenze</h2>
+            <div class="card">
+                <div class="skill-group">
+                    <h3>Project e vendor management</h3>
+                    <ul class="chips">
+                        <li>Coordinamento di partner di sviluppo e agenzie</li>
+                        <li>Raccolta e analisi dei requisiti</li>
+                        <li>Roadmap e gestione delle priorità</li>
+                        <li>Gestione delle dipendenze e dei ritardi</li>
+                        <li>Monitoraggio di tempi e budget</li>
+                        <li>Metodologia Agile con rilasci quindicinali</li>
+                        <li>Gestione di progetti e ticket</li>
+                        <li>Test funzionali</li>
+                        <li>Go-live e documentazione</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>E-commerce e piattaforme digitali</h3>
+                    <ul class="chips">
+                        <li>Adobe Commerce 2.4 (Magento)</li>
+                        <li>Hyvä Theme Enterprise</li>
+                        <li>Algolia</li>
+                        <li>App mobile e-commerce</li>
+                        <li>Stripe</li>
+                        <li>TikTok Shop</li>
+                        <li>Marketplace (Amazon, eBay, Mirakl)</li>
+                        <li>E-commerce B2B</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Integrazioni e dati</h3>
+                    <ul class="chips">
+                        <li>Test e verifica di integrazioni via API REST e webhook (Postman)</li>
+                        <li>Controllo di flussi CSV e JSON</li>
+                        <li>SAP S/4HANA Cloud</li>
+                        <li>ERP Diapason</li>
+                        <li>OMS</li>
+                        <li>ChannelEngine</li>
+                        <li>Lengow</li>
+                        <li>PIM/DAM</li>
+                        <li>Sincronizzazione di cataloghi, stock, ordini e spedizioni</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>CRM e customer experience</h3>
+                    <ul class="chips">
+                        <li>HubSpot (setup tecnico, chatbot AI)</li>
+                        <li>Creatio CRM (amministrazione)</li>
+                        <li>Yotpo (loyalty, recensioni e UGC)</li>
+                        <li>Zoho (ticketing IT)</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Strumenti e reporting</h3>
+                    <ul class="chips">
+                        <li>Asana</li>
+                        <li>Excel</li>
+                        <li>Power BI</li>
+                        <li>Strumenti Google e Meta (setup)</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Competenze trasversali</h3>
+                    <ul class="chips">
+                        <li>Problem solving</li>
+                        <li>Comunicazione con gli stakeholder</li>
+                        <li>Collaborazione interfunzionale</li>
+                        <li>Gestione delle priorità</li>
+                        <li>Orientamento ai risultati</li>
+                        <li>Formazione degli utenti</li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </div>
 
-    <div id="experience" class="content-section">
-        <h2 class="section-title">Esperienza</h2>
-        <div id="job-list"></div>
-    </div>
+            <h2 class="section-title">Contattami</h2>
+            <div class="card">
+                <div class="contact-row">
+                    <!-- L'indirizzo viene composto via JavaScript per ridurre lo spam -->
+                    <div id="u-email-display" class="email-display" data-user="nicola" data-domain="nicolaagresti.it">nicola [at] nicolaagresti.it</div>
+                    <button type="button" class="btn-icon-square" onclick="copyEmail(this)" aria-label="Copia l'indirizzo email">
+                        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                    </button>
+                    <a id="btn-email-send" class="btn-icon-square" aria-label="Scrivi un'email">
+                        <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-    <div id="education" class="content-section">
-        <h2 class="section-title">Formazione</h2>
-        <div id="edu-list"></div>
-        <h2 class="section-title">Certificazioni</h2>
-        <div class="card"><ul id="cert-list"></ul></div>
-        <h2 class="section-title">Lingue</h2>
-        <div class="card"><ul id="lang-list" style="list-style: none; margin: 0;"></ul></div>
-    </div>
+        <!-- ===================== ESPERIENZA ===================== -->
+        <!-- Per aggiungere un lavoro: copia un blocco <article class="card"> ... </article> e incollalo sotto il titolo -->
+        <section id="experience" class="content-section" aria-labelledby="t-esperienza">
+            <h2 class="section-title" id="t-esperienza">Esperienza</h2>
 
-    <div id="cv-viewer" class="content-section">
-        <h2 class="section-title">Il mio CV</h2>
-        <p style="margin-bottom: 15px; font-size: 0.95rem; color: var(--text-sub);">
-            Visualizza l'anteprima o scarica il PDF completo.
-        </p>
-        
-        <div class="pdf-container">
-            <iframe id="iframe-cv" width="100%" height="100%" style="border:none;" title="CV Preview"></iframe>
-        </div>
+            <article class="card">
+                <div class="card-header"><h3>Passione Beauty S.p.A.</h3><span class="card-date">Mar 2024 - Presente</span></div>
+                <span class="card-subtitle">Digital Technologies Specialist · Vicenza</span>
+                <p class="job-intro">Riferimento tecnico per 5 siti web e 1 marketplace: oltre 2.000 SKU, decine di migliaia di ordini al mese.</p>
 
-        <a id="btn-download-cv" download class="btn-round-floating" aria-label="Scarica PDF">
-            <i class="fas fa-file-download"></i>
-        </a>
-    </div>
+                <h4 class="job-subhead">Responsabilità</h4>
+                <ul>
+                    <li>Coordinamento di 4 partner di sviluppo e 3 agenzie in modalità Agile, con rilasci ogni due settimane: raccolta dei requisiti, call settimanali di avanzamento, test e deploy, monitoraggio di tempi e budget annuale a sei cifre.</li>
+                    <li>Pianificazione su roadmap condivisa e Asana: priorità definite con il responsabile e verificate con i partner su fattibilità e tempi, gestione delle dipendenze tra progetti e sistemi, solleciti, ripianificazione e, se necessario, escalation in caso di ritardi.</li>
+                    <li>Presidio di Adobe Commerce 2.4 (Hyvä Theme Enterprise, Algolia), app mobile e PIM/DAM: setup, stabilità, performance e sincronizzazione dei dati verso i canali di vendita; supporto e formazione dei colleghi.</li>
+                    <li>Monitoraggio e test funzionale delle integrazioni (API REST, webhook, flussi CSV e JSON) tra Adobe Commerce, SAP S/4HANA Cloud, PIM/DAM, HubSpot e canali di vendita, con verifica delle chiamate in Postman.</li>
+                    <li>Setup tecnico di HubSpot e di un chatbot AI integrato via API con ordini e spedizioni: 26% delle richieste dei clienti automatizzate, con minore carico per il Customer Care.</li>
+                </ul>
 
+                <h4 class="job-subhead">Progetti principali</h4>
+                <ul>
+                    <li><strong>Redesign e-commerce e migrazione a Stripe:</strong> Partecipazione alla valutazione e scelta di Stripe e coordinamento del redesign di sito e app e della migrazione dei pagamenti; conversion rate +11% (variazione relativa) e autorizzazione dei pagamenti +2,6 punti percentuali.</li>
+                    <li><strong>Migrazione ERP a SAP S/4HANA Cloud:</strong> Partecipazione al progetto, con responsabilità sulle integrazioni con Adobe Commerce, verifica dei flussi e continuità operativa dell'e-commerce.</li>
+                    <li><strong>Loyalty, recensioni e UGC (Yotpo):</strong> Coordinamento tecnico della migrazione a Yotpo di oltre 270.000 clienti e dei relativi saldi punti, con accuratezza di riconciliazione del 99,9%; integrazione di recensioni e contenuti UGC sul sito.</li>
+                    <li><strong>Lancio TikTok Shop:</strong> Attivazione tramite ChannelEngine con integrazione dei flussi di prodotti, ordini e spedizioni; 1.400 ordini nei primi 15 giorni.</li>
+                    <li><strong>PDP 2.0 e Virtual Kit:</strong> Nuove pagine prodotto per categoria e bundle virtuali integrati tra PIM e Adobe Commerce; CTR medio del 3,4% e oltre 1.400 kit venduti nei primi 90 giorni.</li>
+                    <li><strong>App Mobile 2.0:</strong> Coordinamento dell'evoluzione dell'app e-commerce, dalla raccolta dei requisiti ai test funzionali, con introduzione di onboarding e profilazione, notifiche, QR scanner, checkout semplificato e nuove funzionalità di gestione degli ordini.</li>
+                    <li><strong>Espansione internazionale - Store Romania:</strong> Coordinamento tecnico del lancio del nuovo mercato, dalla raccolta dei requisiti alla verifica end-to-end delle integrazioni e dei processi e-commerce.</li>
+                </ul>
+
+                <div class="tech-stack"><strong>Tech:</strong> Adobe Commerce 2.4 • Hyvä • Algolia • SAP S/4HANA Cloud • PIM/DAM • HubSpot • Stripe • Yotpo • ChannelEngine • Asana</div>
+            </article>
+
+            <article class="card">
+                <div class="card-header"><h3>Athena S.p.A.</h3><span class="card-date">Nov 2020 - Mar 2024</span></div>
+                <span class="card-subtitle">Digital Technologies Support · Alonte</span>
+                <p class="job-intro">Gestione tecnica delle integrazioni tra ERP Diapason, e-commerce B2B e marketplace.</p>
+                <ul>
+                    <li>Presidio dei flussi di integrazione tra ERP Diapason e canali di vendita (e-commerce B2B, Amazon, eBay, Mirakl): monitoraggio, manutenzione e risoluzione delle anomalie.</li>
+                    <li>Integrazione di prodotti e ordini con Amazon ed eBay tramite Lengow.</li>
+                    <li>Migrazione al nuovo OMS: supporto operativo e validazione della correttezza dei flussi di stock e ordini.</li>
+                    <li>Integrazione e amministrazione tecnica del CRM Creatio: permessi, dashboard e supporto agli utenti.</li>
+                    <li>Configurazione del PIM per i reparti marketing e R&amp;D.</li>
+                    <li>Formazione e assistenza ai colleghi sugli strumenti digitali, con redazione di procedure operative per standardizzarne l'utilizzo.</li>
+                </ul>
+                <div class="tech-stack"><strong>Tech:</strong> ERP Diapason • Lengow • Creatio • PIM • Zoho (ticketing IT) • Amazon • eBay • Mirakl</div>
+            </article>
+        </section>
+
+        <!-- ===================== STUDI ===================== -->
+        <section id="education" class="content-section" aria-labelledby="t-formazione">
+            <h2 class="section-title" id="t-formazione">Formazione</h2>
+            <div class="card">
+                <h3>Laurea triennale in Informatica</h3>
+                <span class="card-subtitle">Università degli Studi di Verona · Verona</span>
+                <span class="card-date edu-date">2016 - 2020</span>
+            </div>
+            <div class="card">
+                <h3>Diploma in Informatica</h3>
+                <span class="card-subtitle">ISISS M.O. Luciano Dal Cero · San Bonifacio</span>
+                <span class="card-date edu-date">2011 - 2016</span>
+            </div>
+
+            <!-- CERTIFICAZIONI (vuote come nel CV). Per mostrarle togli i segni di commento:
+            <h2 class="section-title">Certificazioni</h2>
+            <div class="card">
+                <ul>
+                    <li>Professional Scrum Master I (Scrum.org, 2027)</li>
+                </ul>
+            </div>
+            -->
+
+            <h2 class="section-title">Lingue</h2>
+            <div class="card">
+                <ul class="lang-list">
+                    <li>🇮🇹 <strong>Italiano:</strong> Madrelingua</li>
+                    <li>🇬🇧 <strong>Inglese:</strong> B2</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===================== CV PDF ===================== -->
+        <section id="cv-viewer" class="content-section" aria-labelledby="t-cv">
+            <h2 class="section-title" id="t-cv">Il mio CV</h2>
+            <p class="cv-hint">Visualizza l'anteprima o scarica il PDF completo.</p>
+
+            <div class="pdf-container">
+                <!-- Il PDF viene caricato solo quando si apre questa sezione -->
+                <iframe id="iframe-cv" data-src="CV_AgrestiNicola.pdf" title="Anteprima del CV in PDF"></iframe>
+            </div>
+
+            <a id="btn-download-cv" href="CV_AgrestiNicola.pdf" download class="btn-round-floating" aria-label="Scarica il CV in PDF">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="privacy.html">Privacy e cookie</a> · <button type="button" class="link-btn" onclick="openCookieBanner()">Preferenze cookie</button>
+    </footer>
 </div>
 
-<nav class="nav-bar" role="navigation" aria-label="Menu">
-    <button class="nav-item active" onclick="showSection('home', this)" aria-label="Profilo"><i class="fas fa-user"></i><span>Profilo</span></button>
-    <button class="nav-item" onclick="showSection('experience', this)" aria-label="Lavoro"><i class="fas fa-briefcase"></i><span>Lavoro</span></button>
-    <button class="nav-item" onclick="showSection('education', this)" aria-label="Studi"><i class="fas fa-graduation-cap"></i><span>Studi</span></button>
-    <button class="nav-item" onclick="showSection('cv-viewer', this)" aria-label="CV"><i class="fas fa-file-lines"></i><span>CV</span></button>
+<nav class="nav-bar" aria-label="Menu">
+    <button type="button" class="nav-item active" onclick="showSection('home', this)" aria-label="Profilo"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>Profilo</span></button>
+    <button type="button" class="nav-item" onclick="showSection('experience', this)" aria-label="Lavoro"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Lavoro</span></button>
+    <button type="button" class="nav-item" onclick="showSection('education', this)" aria-label="Studi"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span>Studi</span></button>
+    <button type="button" class="nav-item" onclick="showSection('cv-viewer', this)" aria-label="CV"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>CV</span></button>
 </nav>
 
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Consenso ai cookie" hidden>
+    <p>Con il tuo consenso uso Google Analytics per avere statistiche sulle visite al sito. Puoi cambiare idea in qualsiasi momento da "Preferenze cookie". <a href="privacy.html">Informativa</a></p>
+    <div class="cookie-actions">
+        <button type="button" class="cookie-btn" onclick="setConsent('denied')">Rifiuta</button>
+        <button type="button" class="cookie-btn" onclick="setConsent('granted')">Accetta</button>
+    </div>
+</div>
+
 <script>
+    // --- CONFIGURAZIONE ---
+    const GA_ID = 'G-0N07L43HDN';
+
+    // Grafico radar: valori da 0 a 100
+    const skillsChartData = {
+        labels: ["Project management", "Tech knowledge", "Coding", "Problem Solving", "Analytics", "E-commerce"],
+        data: [80, 80, 50, 95, 65, 75]
+    };
+
     let myRadarChart;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // --- CONSENSO COOKIE E GOOGLE ANALYTICS ---
+    // Google Analytics viene caricato solo dopo "Accetta".
+    // La scelta resta valida 6 mesi, poi il banner viene mostrato di nuovo.
+    const CONSENT_KEY = 'consenso-analytics';
+    const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+    let analyticsOn = false;
+
+    function readConsent() {
+        try {
+            const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+            if (c && (c.v === 'granted' || c.v === 'denied') && Date.now() - c.t < CONSENT_MAX_AGE) return c.v;
+        } catch (e) {}
+        return null;
+    }
+
+    function saveConsent(value) {
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: value, t: Date.now() })); } catch (e) {}
+    }
+
+    function loadAnalytics() {
+        if (analyticsOn) return;
+        analyticsOn = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+    }
+
+    function clearAnalyticsCookies() {
+        const host = location.hostname;
+        const domains = ['', host, '.' + host.replace(/^www\./, '')];
+        document.cookie.split(';')
+            .map(c => c.split('=')[0].trim())
+            .filter(name => name.startsWith('_ga'))
+            .forEach(name => domains.forEach(d => {
+                document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+            }));
+    }
+
+    function setConsent(value) {
+        const wasOn = analyticsOn;
+        saveConsent(value);
+        closeCookieBanner();
+        if (value === 'granted') {
+            loadAnalytics();
+        } else {
+            clearAnalyticsCookies();
+            if (wasOn) location.reload(); // scarica Google Analytics dalla pagina
+        }
+    }
+
+    function openCookieBanner() { document.getElementById('cookie-banner').hidden = false; }
+    function closeCookieBanner() { document.getElementById('cookie-banner').hidden = true; }
+
+    const consent = readConsent();
+    if (consent === 'granted') loadAnalytics();
+    else clearAnalyticsCookies(); // rimuove anche i cookie lasciati dalla versione precedente del sito
+    if (consent === null || location.hash === '#cookie') openCookieBanner();
+
+    function trackEvent(name, params) {
+        if (analyticsOn && typeof window.gtag === 'function') gtag('event', name, params);
+    }
+
+    // --- AVVIO ---
     document.addEventListener("DOMContentLoaded", () => {
-        if(typeof cvData === 'undefined') { alert("Errore: file dati.js non trovato!"); return; }
-
-        // --- ANIMAZIONE TERMINALE (Dinamico) ---
-        async function typeWriter(text, elementId, speed = 40) {
-            const el = document.getElementById(elementId);
-            el.classList.add('cursor');
-            for (let i = 0; i < text.length; i++) {
-                el.textContent += text.charAt(i);
-                await new Promise(r => setTimeout(r, speed));
-            }
-            el.classList.remove('cursor');
-        }
-
-        async function startTerminalAnimation() {
-            // Configurazione da dati.js (con fallback)
-            const termData = cvData.terminal || {
-                greet_pre: "Hi, I'm",
-                lbl_asis: "As is",
-                lbl_tobe: "To be",
-                val_encrypted: "H4X_L3V3L_99 (LOCKED)",
-                cta: "Contact me to unlock the next level..."
-            };
-
-            document.getElementById('lbl-asis').textContent = termData.lbl_asis;
-            document.getElementById('lbl-tobe').textContent = termData.lbl_tobe;
-
-            await typeWriter(termData.greet_pre + " " + cvData.profile.name + "!", 'term-greet', 30);
-            
-            await new Promise(r => setTimeout(r, 200));
-            await typeWriter(cvData.profile.role, 'term-asis', 25);
-            
-            const encryptedText = termData.val_encrypted;
-            const elToBe = document.getElementById('term-tobe');
-            elToBe.textContent = ""; elToBe.classList.add('cursor');
-            for (let i = 0; i < encryptedText.length; i++) {
-                elToBe.textContent += encryptedText.charAt(i);
-                await new Promise(r => setTimeout(r, 30));
-            }
-            elToBe.classList.remove('cursor');
-
-            const ctaText = termData.cta;
-            await new Promise(r => setTimeout(r, 100));
-            const elCta = document.getElementById('term-cta');
-            elCta.classList.add('cursor');
-            for (let i = 0; i < ctaText.length; i++) {
-                elCta.textContent += ctaText.charAt(i);
-                await new Promise(r => setTimeout(r, 25));
-            }
-        }
-
         startTerminalAnimation();
+        initChart();
+        setupEmail();
 
-        // --- GRAFICO SKILL ---
-        if(cvData.skills) {
-            initChart();
-        }
-
-        // --- POPOLAMENTO DATI ---
-        setupLink('lnk-linkedin', cvData.profile.social.linkedin, 'Social', 'LinkedIn');
-        setupLink('lnk-github', cvData.profile.social.github, 'Social', 'GitHub');
-
-        document.getElementById('u-desc').textContent = cvData.about.description;
-        document.getElementById('u-email-display').textContent = cvData.profile.email;
-        setupLink('btn-email-send', "mailto:" + cvData.profile.email, 'Contact', 'Email Click');
-
-        const jobContainer = document.getElementById('job-list');
-        cvData.experience.forEach(job => {
-            let descHTML = ""; job.desc.forEach(p => descHTML += `<li>${p}</li>`);
-            jobContainer.innerHTML += `<div class="card"><div class="card-header"><h3>${job.company}</h3><span class="card-date">${job.date}</span></div><span class="card-subtitle">${job.role}</span><ul>${descHTML}</ul><div class="tech-stack"><strong>Tech:</strong> ${job.tech}</div></div>`;
-        });
-
-        const eduContainer = document.getElementById('edu-list');
-        cvData.education.forEach(edu => {
-            eduContainer.innerHTML += `<div class="card"><h3>${edu.title}</h3><span class="card-subtitle">${edu.institute}</span><span class="card-date" style="float:none; display:inline-block; margin-top:8px;">${edu.date}</span></div>`;
-        });
-
-        const certContainer = document.getElementById('cert-list');
-        cvData.certifications.forEach(c => certContainer.innerHTML += `<li>${c}</li>`);
-        const langContainer = document.getElementById('lang-list');
-        cvData.languages.forEach(l => langContainer.innerHTML += `<li>${l.flag} <strong>${l.name}:</strong> ${l.level}</li>`);
-
-        // SETUP PDF DOWNLOAD BUTTON (Safe, no auto load in iframe)
-        const cvPdf = cvData.profile.social.cv_pdf;
-        const btnDownload = document.getElementById('btn-download-cv');
-        btnDownload.href = cvPdf;
-        btnDownload.onclick = () => trackEvent('file_download', {'file_name': 'CV.pdf', 'file_extension': 'pdf'});
+        document.querySelectorAll('[data-track]').forEach(a =>
+            a.addEventListener('click', () => trackEvent('click', { 'event_category': 'Social', 'event_label': a.dataset.track })));
+        document.getElementById('btn-download-cv').addEventListener('click', () =>
+            trackEvent('file_download', { 'file_name': 'CV.pdf', 'file_extension': 'pdf' }));
     });
 
-    // --- CHART LOGIC ---
-    function initChart() {
-        const ctx = document.getElementById('skillsChart').getContext('2d');
-        const isLight = document.body.classList.contains('light-theme');
-        
-        const color = isLight ? 'rgba(0, 86, 179, ' : 'rgba(187, 134, 252, ';
-        const gridColor = isLight ? '#dddddd' : '#444444';
-        const pointColor = isLight ? '#0056b3' : '#ffffff';
+    // --- ANIMAZIONE TERMINALE ---
+    // Il testo è già nell'HTML: qui viene cancellato e ridigitato carattere per carattere
+    async function startTerminalAnimation() {
+        const lines = [...document.querySelectorAll('.terminal-body .tw')];
+        if (reduceMotion) { lines.forEach(el => el.style.visibility = 'visible'); return; }
 
-        myRadarChart = new Chart(ctx, {
+        const texts = lines.map(el => el.textContent);
+        lines.forEach(el => { el.textContent = ''; el.style.visibility = 'visible'; });
+
+        for (let i = 0; i < lines.length; i++) {
+            const el = lines[i];
+            await sleep(Number(el.dataset.delay || 0));
+            el.classList.add('cursor');
+            for (const ch of texts[i]) {
+                el.textContent += ch;
+                await sleep(Number(el.dataset.speed || 30));
+            }
+            if (!('keepCursor' in el.dataset)) el.classList.remove('cursor');
+        }
+    }
+
+    // --- EMAIL (composta qui per ridurre lo spam) ---
+    function setupEmail() {
+        const box = document.getElementById('u-email-display');
+        const email = box.dataset.user + '@' + box.dataset.domain;
+        box.textContent = email;
+        const send = document.getElementById('btn-email-send');
+        send.href = 'mailto:' + email;
+        send.addEventListener('click', () => trackEvent('click', { 'event_category': 'Contact', 'event_label': 'Email Click' }));
+    }
+
+    function copyEmail(btn) {
+        const email = document.getElementById('u-email-display').textContent;
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(email).then(() => {
+            const use = btn.querySelector('use');
+            use.setAttribute('href', '#i-check');
+            btn.style.borderColor = '#00b894'; btn.style.color = '#00b894';
+            setTimeout(() => { use.setAttribute('href', '#i-copy'); btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
+            trackEvent('copy_email', { 'status': 'success' });
+        });
+    }
+
+    // --- GRAFICO SKILL ---
+    function chartColors(isLight) {
+        return {
+            color: isLight ? 'rgba(0, 86, 179, ' : 'rgba(187, 134, 252, ',
+            grid: isLight ? '#dddddd' : '#444444',
+            point: isLight ? '#0056b3' : '#ffffff',
+            label: isLight ? '#555' : '#d1d1d1'
+        };
+    }
+
+    function initChart() {
+        const canvas = document.getElementById('skillsChart');
+        if (typeof Chart === 'undefined') { canvas.closest('.chart-wrapper').style.display = 'none'; return; }
+
+        canvas.setAttribute('aria-label', 'Autovalutazione delle competenze (su 100): ' +
+            skillsChartData.labels.map((l, i) => `${l} ${skillsChartData.data[i]}`).join(', '));
+
+        const c = chartColors(document.body.classList.contains('light-theme'));
+        myRadarChart = new Chart(canvas.getContext('2d'), {
             type: 'radar',
             data: {
-                labels: cvData.skills.labels,
+                labels: skillsChartData.labels,
                 datasets: [{
                     label: 'Skill Level',
-                    data: cvData.skills.data,
-                    backgroundColor: color + '0.2)',
-                    borderColor: color + '1)',
-                    pointBackgroundColor: pointColor,
+                    data: skillsChartData.data,
+                    backgroundColor: c.color + '0.2)',
+                    borderColor: c.color + '1)',
+                    pointBackgroundColor: c.point,
                     pointBorderColor: '#fff',
                     pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: color + '1)',
+                    pointHoverBorderColor: c.color + '1)',
                     borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                layout: {
-                    padding: 10 // Previene il taglio del testo ai bordi su mobile
-                },
+                animation: reduceMotion ? false : undefined,
+                layout: { padding: 10 },
                 scales: {
                     r: {
-                        angleLines: { color: gridColor },
-                        grid: { color: gridColor },
-                        pointLabels: {
-                            color: isLight ? '#555' : '#d1d1d1',
-                            font: { size: 11, family: "'Inter', sans-serif" }
-                        },
+                        angleLines: { color: c.grid },
+                        grid: { color: c.grid },
+                        pointLabels: { color: c.label, font: { size: 11, family: "'Inter', sans-serif" } },
                         ticks: { display: false, backdropColor: 'transparent' },
                         suggestedMin: 0,
                         suggestedMax: 100
@@ -530,69 +844,40 @@
 
     function updateChartTheme(isLight) {
         if (!myRadarChart) return;
-        
-        const color = isLight ? 'rgba(0, 86, 179, ' : 'rgba(187, 134, 252, ';
-        const gridColor = isLight ? '#dddddd' : '#444444';
-        const pointColor = isLight ? '#0056b3' : '#ffffff';
-        const labelColor = isLight ? '#555' : '#d1d1d1';
-
-        myRadarChart.data.datasets[0].backgroundColor = color + '0.2)';
-        myRadarChart.data.datasets[0].borderColor = color + '1)';
-        myRadarChart.data.datasets[0].pointBackgroundColor = pointColor;
-        myRadarChart.data.datasets[0].pointHoverBorderColor = color + '1)';
-
-        myRadarChart.options.scales.r.angleLines.color = gridColor;
-        myRadarChart.options.scales.r.grid.color = gridColor;
-        myRadarChart.options.scales.r.pointLabels.color = labelColor;
-
+        const c = chartColors(isLight);
+        const ds = myRadarChart.data.datasets[0];
+        ds.backgroundColor = c.color + '0.2)';
+        ds.borderColor = c.color + '1)';
+        ds.pointBackgroundColor = c.point;
+        ds.pointHoverBorderColor = c.color + '1)';
+        const r = myRadarChart.options.scales.r;
+        r.angleLines.color = c.grid;
+        r.grid.color = c.grid;
+        r.pointLabels.color = c.label;
         myRadarChart.update();
     }
 
-    // --- NAVIGATION CON LAZY LOADING PER PDF ---
+    // --- NAVIGAZIONE (il PDF si carica solo quando si apre la sezione CV) ---
     function showSection(id, el) {
         document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         el.classList.add('active');
-        window.scrollTo({top:0, behavior:'smooth'});
-        trackEvent('page_view', {'page_title': id, 'page_location': '#' + id});
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        trackEvent('page_view', { 'page_title': id, 'page_location': location.origin + location.pathname + '#' + id });
 
-        // Carica PDF solo quando la sezione CV viene aperta
         if (id === 'cv-viewer') {
             const iframe = document.getElementById('iframe-cv');
-            if (iframe && !iframe.getAttribute('src')) {
-                iframe.src = cvData.profile.social.cv_pdf;
-            }
+            if (iframe && !iframe.getAttribute('src')) iframe.src = iframe.dataset.src;
         }
-    }
-
-    function setupLink(elId, url, cat, lbl) {
-        const el = document.getElementById(elId);
-        if(el) { el.href = url; el.onclick = () => trackEvent('click', {'event_category': cat, 'event_label': lbl}); }
-    }
-
-    function trackEvent(name, params) {
-        if (typeof gtag === 'function') { gtag('event', name, params); console.log('GA4:', name); }
     }
 
     function toggleTheme() {
         document.body.classList.toggle('light-theme');
         const isLight = document.body.classList.contains('light-theme');
-        document.getElementById('theme-icon').className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+        document.getElementById('theme-icon').setAttribute('href', isLight ? '#i-moon' : '#i-sun');
         trackEvent('theme_change', { 'mode': isLight ? 'light' : 'dark' });
         updateChartTheme(isLight);
-    }
-
-    function copyEmail(btn) {
-        const email = document.getElementById('u-email-display').textContent;
-        navigator.clipboard.writeText(email).then(() => {
-            const i = btn.querySelector('i');
-            const originalClass = i.className;
-            i.className = 'fas fa-check';
-            btn.style.borderColor = '#00b894'; btn.style.color = '#00b894';
-            setTimeout(() => { i.className = originalClass; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
-            trackEvent('copy_email', { 'status': 'success' });
-        });
     }
 </script>
 </body>
