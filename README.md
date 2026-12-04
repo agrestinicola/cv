@@ -11,7 +11,7 @@ _Professionista digitale con 6 anni di esperienza nell'e-commerce e nelle integr
 **Digital Technologies Specialist** · Passione Beauty S.p.A., Vicenza _(03/2024 - Presente)_<br>
 Riferimento tecnico per 5 siti web e 1 marketplace.
 - Coordinamento di 4 partner di sviluppo e 3 agenzie in modalità Agile, con rilasci ogni due settimane.
-- Redesign di sito e app e migrazione dei pagamenti a Stripe: conversion rate +11% (variazione relativa).
+- Redesign di sito e app e migrazione dei pagamenti a Stripe: tasso di autorizzazione dei pagamenti salito di 2,6 punti.
 - Migrazione ERP a SAP S/4HANA Cloud: responsabilità sulle integrazioni con Adobe Commerce.
 - Migrazione a Yotpo di oltre 270.000 clienti e lancio di TikTok Shop tramite ChannelEngine.
 

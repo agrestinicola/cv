@@ -13,10 +13,10 @@
 
 ## Progetti principali
 
-- Redesign e-commerce e migrazione dei pagamenti a Stripe: conversion rate +11% (variazione relativa), autorizzazione dei pagamenti +2,6 punti percentuali
+- Redesign e-commerce e migrazione dei pagamenti a Stripe: tasso di autorizzazione dei pagamenti salito di 2,6 punti
 - Migrazione ERP a SAP S/4HANA Cloud: responsabilità sulle integrazioni con Adobe Commerce e sulla continuità operativa dell'e-commerce
 - Loyalty, recensioni e UGC con Yotpo: migrazione di oltre 270.000 clienti e dei saldi punti, riconciliazione al 99,9%
-- Lancio di TikTok Shop tramite ChannelEngine: 1.400 ordini nei primi 15 giorni
+- Lancio di TikTok Shop tramite ChannelEngine: circa 4.000 ordini nel primo mese
 - PDP 2.0 e Virtual Kit: CTR medio del 3,4% e oltre 1.400 kit venduti nei primi 90 giorni
 - App Mobile 2.0 e lancio dello store in Romania
 
